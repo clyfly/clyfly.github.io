@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Den — Personal Web</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: "Google Sans", "Poppins", sans-serif; }
+    .transition-base { transition: all 0.4s ease-in-out; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-base">
+
+<!-- Header -->
+<header class="flex justify-between items-center px-6 py-4 sticky top-0 bg-white dark:bg-gray-800 shadow-md transition-base z-50">
+  <h1 class="text-2xl font-bold">Den</h1>
+  <button id="toggleTheme" class="px-4 py-2 rounded-lg bg-indigo-500 text-white font-semibold hover:scale-105 transition-base">
+    🌙 Dark
+  </button>
+</header>
+
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col justify-center items-center text-center px-6">
+  <!-- Foto Profil -->
+  <div class="relative w-40 h-40 md:w-52 md:h-52 mb-6">
+    <img src="profile.jpg" alt="Foto Profil Den" 
+         class="rounded-full w-full h-full object-cover shadow-lg border-4 border-indigo-500 hover:scale-105 transition-base">
+    <!-- Glow Animasi -->
+    <div class="absolute inset-0 rounded-full animate-ping bg-indigo-400 opacity-30"></div>
+  </div>
+
+  <!-- Teks Hero -->
+  <h2 class="text-4xl md:text-6xl font-bold mb-4">
+    Halo, Saya <span class="text-indigo-600 dark:text-indigo-400">Den</span>
+  </h2>
+  <p class="text-lg md:text-xl max-w-2xl mb-6">
+    Mahasiswa • Petani • Startup Builder<br>
+    Suka belajar hal baru, cepat bosan tapi cepat penasaran 🤓
+  </p>
+  <a href="#about" 
+     class="px-6 py-3 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 hover:scale-105 transition-base">
+    Tentang Saya
+  </a>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-20 px-6 bg-gradient-to-r from-indigo-100 to-indigo-200 dark:from-gray-800 dark:to-gray-700 transition-base">
+  <div class="max-w-3xl mx-auto text-center">
+    <h3 class="text-3xl font-bold mb-6">Tentang Saya</h3>
+    <p class="text-lg leading-relaxed">
+      Saya <b>Deni Wahyudi</b>, lahir di Malang, 26 September 2004. 
+      Saat ini fokus di dunia pertanian, teknologi, dan bisnis startup. 
+      Saya bercita-cita mengembangkan solusi modern yang bermanfaat bagi masyarakat.
+    </p>
+  </div>
+</section>
+
+<!-- Portfolio / Projects -->
+<section id="projects" class="py-20 px-6">
+  <div class="max-w-5xl mx-auto">
+    <h3 class="text-3xl font-bold mb-10 text-center">Proyek & Karya</h3>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-base">
+        <h4 class="text-xl font-semibold mb-2">🌱 Pertanian Digital</h4>
+        <p class="text-sm">Menggabungkan teknologi IoT dengan praktik pertanian modern untuk hasil lebih efisien.</p>
+      </div>
+      <div class="card bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-base">
+        <h4 class="text-xl font-semibold mb-2">💻 Startup Tech</h4>
+        <p class="text-sm">Mengembangkan platform layanan digital yang mendukung kebutuhan sehari-hari masyarakat.</p>
+      </div>
+      <div class="card bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-base">
+        <h4 class="text-xl font-semibold mb-2">📚 Edukasi Online</h4>
+        <p class="text-sm">Membuat aplikasi pembelajaran interaktif untuk anak-anak, khususnya matematika dasar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-20 px-6 bg-gradient-to-r from-indigo-100 to-indigo-200 dark:from-gray-800 dark:to-gray-700 transition-base">
+  <div class="max-w-3xl mx-auto text-center">
+    <h3 class="text-3xl font-bold mb-6">Kontak</h3>
+    <p class="mb-6">Ingin berkolaborasi atau sekadar ngobrol? Hubungi saya melalui:</p>
+    <div class="flex justify-center gap-6">
+      <a href="mailto:deni@xyradcloud.my.id" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">📧 Email</a>
+      <a href="https://github.com/zyradaex" target="_blank" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">🐙 GitHub</a>
+      <a href="https://t.me/zyradaexmirror" target="_blank" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">📱 Telegram</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center py-6 bg-white dark:bg-gray-800 shadow mt-10 transition-base">
+  <p class="text-sm">© 2025 Den • Dibuat dengan ❤ dan Tailwind</p>
+</footer>
+
+<script>
+// --- Dark mode toggle dengan localStorage ---
+const toggleBtn = document.getElementById("toggleTheme");
+const html = document.documentElement;
+
+// set awal (cek localStorage)
+if (localStorage.getItem("theme") === "dark") {
+  html.classList.add("dark");
+  toggleBtn.textContent = "☀️ Light";
+}
+
+// klik tombol
+toggleBtn.addEventListener("click", () => {
+  html.classList.toggle("dark");
+  if (html.classList.contains("dark")) {
+    toggleBtn.textContent = "☀️ Light";
+    localStorage.setItem("theme", "dark");
+  } else {
+    toggleBtn.textContent = "🌙 Dark";
+    localStorage.setItem("theme", "light");
+  }
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute("href")).scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+});
+</script>
+</body>
+</html>
